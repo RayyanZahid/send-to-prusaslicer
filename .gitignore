@@ -8,6 +8,7 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+.claude/
 *.bak
 *.swp
 .blend1

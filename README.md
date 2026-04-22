@@ -1,4 +1,4 @@
-# Send to PrusaSlicer
+# Prusa Panel (Blender addon)
 
 Blender 4.5+ addon that bridges Blender to PrusaSlicer.
 Pick a filament, tweak layer height / infill / supports inside Blender's
@@ -55,7 +55,7 @@ subprocess → typed CLI) makes the dependency swappable.
 
 ## Install
 
-1. Download `send_to_prusaslicer.py` from this repo.
+1. Download `prusa_panel.py` from this repo.
 2. Blender → **Edit → Preferences → Add-ons → Install from Disk** → pick the
    `.py` file. (Or drop it into
    `%APPDATA%/Blender Foundation/Blender/4.5/scripts/addons/` directly.)
@@ -129,22 +129,22 @@ of losing the loaded-filament tracker and telemetry. Contributions welcome.
 
 ## Development
 
-The addon is a single `send_to_prusaslicer.py`. For a live-edit workflow,
+The addon is a single `prusa_panel.py`. For a live-edit workflow,
 symlink it into Blender's addons dir instead of copying:
 
 **Windows** (needs Developer Mode or an elevated shell):
 
 ```powershell
 New-Item -ItemType SymbolicLink `
-  -Path "$env:APPDATA\Blender Foundation\Blender\4.5\scripts\addons\send_to_prusaslicer.py" `
-  -Target "C:\path\to\send-to-prusaslicer\send_to_prusaslicer.py"
+  -Path "$env:APPDATA\Blender Foundation\Blender\4.5\scripts\addons\prusa_panel.py" `
+  -Target "C:\path\to\blender-prusa-panel\prusa_panel.py"
 ```
 
 **macOS / Linux:**
 
 ```bash
-ln -sf "$PWD/send_to_prusaslicer.py" \
-   ~/.config/blender/4.5/scripts/addons/send_to_prusaslicer.py
+ln -sf "$PWD/prusa_panel.py" \
+   ~/.config/blender/4.5/scripts/addons/prusa_panel.py
 ```
 
 Then in Blender: **F3 → "Reload Scripts"** after edits, or toggle the addon
@@ -159,3 +159,9 @@ GPL-2.0-or-later — required for Blender addons that use `bpy`.
 [@RayyanZahid](https://github.com/RayyanZahid). Built in an afternoon because
 ALT-TAB-ing between Blender and PrusaSlicer was shaving 30 seconds off every
 print-iteration loop and it was starting to add up.
+
+## Previous name
+
+Originally released as `send-to-prusaslicer`. Renamed to `blender-prusa-panel`
+once v2 shipped material/override support — "Send to" undersold what the
+panel actually does. GitHub redirects the old URL automatically.

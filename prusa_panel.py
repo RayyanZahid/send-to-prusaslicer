@@ -1,5 +1,5 @@
 bl_info = {
-    "name": "Send to PrusaSlicer",
+    "name": "Prusa Panel",
     "author": "Rayyan",
     "version": (2, 0, 0),
     "blender": (4, 5, 0),
@@ -48,7 +48,7 @@ def _prefs(context):
 
 
 def _settings(context):
-    return context.scene.send_to_prusa
+    return context.scene.prusa_panel
 
 
 def _selected_meshes(context):
@@ -149,7 +149,7 @@ def _print_items_cb(self, context):
 # ---------------------------------------------------------------------------
 
 
-class SendToPrusaSettings(PropertyGroup):
+class PrusaPanelSettings(PropertyGroup):
     filament: EnumProperty(
         name="Filament",
         items=_filament_items_cb,
@@ -180,7 +180,7 @@ class SendToPrusaSettings(PropertyGroup):
 # ---------------------------------------------------------------------------
 
 
-class PrusaSlicerPrefs(AddonPreferences):
+class PrusaPanelPrefs(AddonPreferences):
     bl_idname = __name__
 
     rayos_dir: StringProperty(
@@ -222,8 +222,8 @@ class PrusaSlicerPrefs(AddonPreferences):
 # ---------------------------------------------------------------------------
 
 
-class SEND_TO_PRUSA_OT_refresh(Operator):
-    bl_idname = "send_to_prusa.refresh"
+class PRUSA_PANEL_OT_refresh(Operator):
+    bl_idname = "prusa_panel.refresh"
     bl_label = "Refresh Materials"
     bl_description = "Pull material/print profile catalog from RAYOS slicer materials"
 
@@ -237,8 +237,8 @@ class SEND_TO_PRUSA_OT_refresh(Operator):
         return {'FINISHED'}
 
 
-class SEND_TO_PRUSA_OT_set_loaded(Operator):
-    bl_idname = "send_to_prusa.set_loaded"
+class PRUSA_PANEL_OT_set_loaded(Operator):
+    bl_idname = "prusa_panel.set_loaded"
     bl_label = "Mark Loaded"
     bl_description = "Tell RAYOS that the currently picked filament is what's on the spool"
 
@@ -258,8 +258,8 @@ class SEND_TO_PRUSA_OT_set_loaded(Operator):
         return {'FINISHED'}
 
 
-class SEND_TO_PRUSA_OT_slice(Operator):
-    bl_idname = "send_to_prusa.slice"
+class PRUSA_PANEL_OT_slice(Operator):
+    bl_idname = "prusa_panel.slice"
     bl_label = "Slice Now"
     bl_description = "Export selection to STL and slice headlessly via RAYOS"
 
@@ -320,8 +320,8 @@ class SEND_TO_PRUSA_OT_slice(Operator):
         return {'FINISHED'}
 
 
-class SEND_TO_PRUSA_OT_open_gui(Operator):
-    bl_idname = "send_to_prusa.open_gui"
+class PRUSA_PANEL_OT_open_gui(Operator):
+    bl_idname = "prusa_panel.open_gui"
     bl_label = "Open in PrusaSlicer"
     bl_description = "Export selection to STL and open in PrusaSlicer GUI"
 
@@ -353,8 +353,8 @@ class SEND_TO_PRUSA_OT_open_gui(Operator):
         return {'FINISHED'}
 
 
-class SEND_TO_PRUSA_OT_export_only(Operator):
-    bl_idname = "send_to_prusa.export_only"
+class PRUSA_PANEL_OT_export_only(Operator):
+    bl_idname = "prusa_panel.export_only"
     bl_label = "Export STL Only"
     bl_description = "Just write the STL, don't slice or launch the GUI"
 
@@ -382,9 +382,9 @@ class SEND_TO_PRUSA_OT_export_only(Operator):
 # ---------------------------------------------------------------------------
 
 
-class SEND_TO_PRUSA_PT_panel(Panel):
+class PRUSA_PANEL_PT_panel(Panel):
     bl_label = "PrusaSlicer"
-    bl_idname = "SEND_TO_PRUSA_PT_panel"
+    bl_idname = "PRUSA_PANEL_PT_panel"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
     bl_category = '3D Print'
@@ -416,7 +416,7 @@ class SEND_TO_PRUSA_PT_panel(Panel):
             warn.alert = True
             warn.label(text="Picked filament != loaded!", icon='ERROR')
             warn.label(text="Swap spool, or:", icon='BLANK1')
-            warn.operator("send_to_prusa.set_loaded", text=f"Mark loaded = {s.filament[:24]}")
+            warn.operator("prusa_panel.set_loaded", text=f"Mark loaded = {s.filament[:24]}")
 
         # Override sliders
         col = layout.column(align=True)
@@ -430,11 +430,11 @@ class SEND_TO_PRUSA_PT_panel(Panel):
         # Actions
         col = layout.column(align=True)
         col.scale_y = 1.3
-        col.operator("send_to_prusa.slice", icon='PLAY')
+        col.operator("prusa_panel.slice", icon='PLAY')
         col.scale_y = 1.0
-        col.operator("send_to_prusa.open_gui", icon='WINDOW')
-        col.operator("send_to_prusa.export_only", icon='FILE_TICK')
-        col.operator("send_to_prusa.refresh", icon='FILE_REFRESH')
+        col.operator("prusa_panel.open_gui", icon='WINDOW')
+        col.operator("prusa_panel.export_only", icon='FILE_TICK')
+        col.operator("prusa_panel.refresh", icon='FILE_REFRESH')
 
         # Status / context
         if s.last_status:
@@ -450,25 +450,25 @@ class SEND_TO_PRUSA_PT_panel(Panel):
 
 
 classes = (
-    PrusaSlicerPrefs,
-    SendToPrusaSettings,
-    SEND_TO_PRUSA_OT_refresh,
-    SEND_TO_PRUSA_OT_set_loaded,
-    SEND_TO_PRUSA_OT_slice,
-    SEND_TO_PRUSA_OT_open_gui,
-    SEND_TO_PRUSA_OT_export_only,
-    SEND_TO_PRUSA_PT_panel,
+    PrusaPanelPrefs,
+    PrusaPanelSettings,
+    PRUSA_PANEL_OT_refresh,
+    PRUSA_PANEL_OT_set_loaded,
+    PRUSA_PANEL_OT_slice,
+    PRUSA_PANEL_OT_open_gui,
+    PRUSA_PANEL_OT_export_only,
+    PRUSA_PANEL_PT_panel,
 )
 
 
 def register():
     for c in classes:
         bpy.utils.register_class(c)
-    bpy.types.Scene.send_to_prusa = PointerProperty(type=SendToPrusaSettings)
+    bpy.types.Scene.prusa_panel = PointerProperty(type=PrusaPanelSettings)
 
 
 def unregister():
-    del bpy.types.Scene.send_to_prusa
+    del bpy.types.Scene.prusa_panel
     for c in reversed(classes):
         bpy.utils.unregister_class(c)
 
